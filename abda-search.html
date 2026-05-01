@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبدا للدراسة في الخارج — البحث عن البرامج</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #FFFFFF;
+    --navy-mid: #F4F6F9;
+    --navy-light: #E8EDF4;
+    --gold: #2E7DC4;
+    --gold-light: #1A5F9E;
+    --gold-pale: #E8F2FB;
+    --white: #0B1F3A;
+    --off-white: #1A3A5C;
+    --text-muted: #6B7F99;
+    --text-body: #1A2E45;
+    --border: rgba(46,125,196,0.3);
+    --border-soft: rgba(11,31,58,0.1);
+    --success: #1A9E50;
+    --warning: #C47F0A;
+    --danger: #C0392B;
+    --card-bg: #FFFFFF;
+    --card-hover: #F0F5FF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--text-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 110%, rgba(11,31,58,0.04) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    padding: 32px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: -1px;
+    background: #0B1F3A;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #0B1F3A;
+    letter-spacing: 0.02em;
+  }
+
+  .logo-tagline {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 56px 0 40px;
+    text-align: center;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    background: rgba(46,125,196,0.07);
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: #0B1F3A;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+
+  .search-box {
+    background: #FFFFFF;
+    border: 1px solid rgba(11,31,58,0.12);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 24px rgba(11,31,58,0.08);
+  }
+
+  .search-input {
+    width: 100%;
+    background: #F4F6F9;
+    border: 1px solid rgba(11,31,58,0.1);
+    border-radius: 10px;
+    padding: 13px 14px 13px 40px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    color: #0B1F3A;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .search-input::placeholder { color: #9AACBF; }
+  .search-input:focus {
+    border-color: var(--gold);
+    background: #FFFFFF;
+  }
+
+  .search-btn {
+    background: #0B1F3A;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 24px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+  }
+
+  .search-btn:hover { background: #1A3A5C; }
+  .search-btn:active { transform: scale(0.98); }
+  .search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .filter-select {
+    background: #F4F6F9;
+    border: 1px solid rgba(11,31,58,0.1);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    color: #1A2E45;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .filter-select option { background: #FFFFFF; color: #0B1F3A; }
+  .filter-select:focus { border-color: var(--gold); }
+
+  .search-main {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    position: relative;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+  /* Hints */
+  .hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .hint-pill {
+    font-size: 12px;
+    color: #1A3A5C;
+    border: 1px solid rgba(11,31,58,0.15);
+    border-radius: 20px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #F4F6F9;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .hint-pill:hover {
+    color: var(--gold);
+    border-color: var(--border);
+    background: rgba(46,125,196,0.07);
+  }
+
+  /* Results */
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 16px;
+  }
+
+  .results-count {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .results-count strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  /* Result card */
+  .result-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(11,31,58,0.1);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 12px;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(11,31,58,0.05);
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 3px 0 0 3px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .result-card:hover {
+    background: #F8FAFF;
+    border-color: rgba(46,125,196,0.3);
+    box-shadow: 0 4px 20px rgba(11,31,58,0.1);
+  }
+
+  .result-card:hover::before { opacity: 1; }
+
+  .program-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: #0B1F3A;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .university-name {
+    font-size: 13px;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .via-tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--text-muted);
+    background: rgba(11,31,58,0.05);
+    border: 1px solid rgba(11,31,58,0.1);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-top: 4px;
+    margin-right: 4px;
+    font-family: 'Sora', sans-serif;
+  }
+
+  .quick-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #1A7A45;
+    background: rgba(26,158,80,0.08);
+    border: 1px solid rgba(26,158,80,0.25);
+    border-radius: 5px;
+    padding: 2px 7px;
+    margin-top: 4px;
+    margin-right: 4px;
+    font-family: 'Sora', sans-serif;
+    letter-spacing: 0.02em;
+  }
+
+  .partner-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-ielts-low { background: rgba(26,158,80,0.1); color: #1A7A45; border: 1px solid rgba(26,158,80,0.3); }
+  .badge-ielts-mid { background: rgba(46,125,196,0.1); color: #1A5F9E; border: 1px solid rgba(46,125,196,0.3); }
+  .badge-ielts-high { background: rgba(192,57,43,0.08); color: #9B2D1F; border: 1px solid rgba(192,57,43,0.25); }
+  .badge-ielts-none { background: rgba(11,31,58,0.06); color: #3A5A7C; border: 1px solid rgba(11,31,58,0.15); }
+
+  .meta-tag {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    color: #4A6480;
+    background: #F4F6F9;
+    border: 1px solid rgba(11,31,58,0.08);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  .meta-tag span { font-size: 12px; }
+
+  .verify-btn {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 7px;
+    border: 1px solid rgba(201,168,76,0.4);
+    background: transparent;
+    color: #1A5F9E;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .verify-btn:hover { background: rgba(46,125,196,0.08); border-color: var(--gold); }
+  .verify-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .verify-btn.verifying { color: var(--text-muted); border-color: rgba(11,31,58,0.15); }
+  .verify-btn.verified { color: #1A7A45; border-color: rgba(26,158,80,0.4); background: rgba(26,158,80,0.06); }
+  .verify-btn.failed { color: #9B2D1F; border-color: rgba(192,57,43,0.3); background: rgba(192,57,43,0.05); }
+
+  .apply-btn {
+    font-family: 'Sora', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 7px;
+    border: none;
+    background: #0B1F3A;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: none;
+    text-decoration: none;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .apply-btn:hover { background: #1A3A5C; }
+  .apply-btn.show { display: flex; }
+
+  .verify-status {
+    font-size: 12px;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-title-block { flex: 1; }
+
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .card-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .badge-scholarship-ok { background: rgba(26,158,80,0.1); color: #1A7A45; border: 1px solid rgba(26,158,80,0.3); font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+  .badge-scholarship-req { background: rgba(201,120,0,0.1); color: #8B5500; border: 1px solid rgba(201,120,0,0.3); font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 20px; white-space: nowrap; } font-size: 0.85em; color: var(--text-muted); display: block; direction: rtl; }
+  .bilingual { display: flex; flex-direction: column; gap: 1px; }
+  .en { font-family: 'Sora', sans-serif; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner {
+    width: 12px; height: 12px;
+    border: 2px solid rgba(11,31,58,0.1);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .loading-state {
+    text-align: center;
+    padding: 48px 0;
+    display: none;
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  @keyframes bounce { 0%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-8px); } }
+
+  .dot {
+    width: 8px; height: 8px;
+    background: #0B1F3A;
+    border-radius: 50%;
+    animation: bounce 1.2s ease-in-out infinite;
+    opacity: 0.4;
+  }
+  .dot:nth-child(2) { animation-delay: 0.15s; }
+  .dot:nth-child(3) { animation-delay: 0.3s; }
+
+  .loading-text { font-size: 14px; color: var(--text-muted); }
+
+  .empty-state {
+    text-align: center;
+    padding: 48px 0;
+    display: none;
+  }
+
+  .empty-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-title { font-size: 16px; color: #0B1F3A; font-weight: 500; margin-bottom: 6px; }
+  .empty-sub { font-size: 14px; color: var(--text-muted); }
+
+  #results-area { display: none; }
+
+  .results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 32px 0 16px;
+  }
+
+  .results-count {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .results-count strong {
+    color: #0B1F3A;
+    font-weight: 500;
+  }
+
+  .load-more-btn {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 32px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(46,125,196,0.4);
+    background: #FFFFFF;
+    color: #1A5F9E;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(11,31,58,0.06);
+  }
+  .load-more-btn:hover { background: #EEF4FB; border-color: var(--gold); }
+  .load-more-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    text-align: center;
+    padding: 40px 0 32px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(11,31,58,0.08);
+    margin-top: 48px;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .search-main { flex-direction: column; }
+    .filters { grid-template-columns: 1fr 1fr; }
+    .card-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <div class="logo-mark">أ</div>
+      <div class="logo-text">
+        <span class="logo-name">Abda Study Abroad · <span style="font-family:'Cairo',sans-serif;">أبدا للدراسة في الخارج</span></span>
+        <span class="logo-tagline">Program Search · <span style="font-family:'Cairo',sans-serif; font-size:10px;">البحث عن البرامج</span></span>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-eyebrow">
+      مدعوم بالذكاء الاصطناعي · +300 مؤسسة تعليمية &nbsp;·&nbsp; Powered by AI · 300+ Institutions
+    </div>
+    <h1>Find your <em>perfect program</em></h1>
+    <p style="font-family:'Cairo',sans-serif; font-size:18px; color:var(--gold); margin-bottom:24px; direction:rtl;">ابحث عن برنامجك المثالي</p>
+    <p class="hero-sub">Search across our global network of university partners. Tell us what you're looking for and we'll find the right match.</p>
+  </div>
+
+  <div class="search-box">
+    <div class="search-main">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          class="search-input" 
+          id="searchInput"
+          placeholder="e.g. Masters in Cybersecurity, Melbourne, July intake · مثال: ماجستير أمن سيبراني، ملبورن، قبول يوليو"
+        />
+      </div>
+      <button class="search-btn" id="searchBtn" onclick="runSearch()">
+        بحث &nbsp;·&nbsp; Search
+      </button>
+    </div>
+    <div class="filters">
+      <select class="filter-select" id="filterLevel">
+        <option value="">All levels · المرحلة</option>
+        <option value="bachelor">Bachelor · بكالوريوس</option>
+        <option value="master">Master's · ماجستير</option>
+        <option value="phd">PhD · دكتوراه</option>
+        <option value="diploma">Diploma · دبلوم</option>
+        <option value="pathway">Pathway · برنامج تأهيلي</option>
+        <option value="short course">Short Course · دورة قصيرة</option>
+        <option value="english">English Language · لغة إنجليزية</option>
+      </select>
+      <select class="filter-select" id="filterCountry">
+        <option value="">All countries · الدولة</option>
+        <option value="australia">Australia · أستراليا</option>
+        <option value="uk">United Kingdom · المملكة المتحدة</option>
+        <option value="usa">United States · الولايات المتحدة</option>
+        <option value="canada">Canada · كندا</option>
+        <option value="new zealand">New Zealand · نيوزيلندا</option>
+        <option value="ireland">Ireland · أيرلندا</option>
+        <option value="germany">Germany · ألمانيا</option>
+        <option value="other">Other · أخرى</option>
+      </select>
+      <select class="filter-select" id="filterIntake">
+        <option value="">Any intake · بداية الدراسة</option>
+        <option value="february">February / Semester 1 · فبراير</option>
+        <option value="july">July / Semester 2 · يوليو</option>
+        <option value="september">September · سبتمبر</option>
+        <option value="january">January · يناير</option>
+      </select>
+      <select class="filter-select" id="filterIelts">
+        <option value="">مستوى الإنجليزي · English Level</option>
+        <option value="5.5">مبتدئ-متوسط · ما يعادل IELTS 5.0–5.5</option>
+        <option value="6.0">متوسط · ما يعادل IELTS 6.0</option>
+        <option value="6.5">فوق المتوسط · ما يعادل IELTS 6.5</option>
+        <option value="7.0">متقدم · ما يعادل IELTS 7.0+</option>
+      </select>
+      <select class="filter-select" id="filterScholarship">
+        <option value="">برنامج الابتعاث · Scholarship Program</option>
+        <option value="khhadim">خادم الحرمين — كل المسارات · All Tracks</option>
+        <option value="khhadim_rowad">خادم الحرمين — مسار الرواد</option>
+        <option value="khhadim_bahth">خادم الحرمين — مسار البحث والتطوير</option>
+        <option value="khhadim_imdad">خادم الحرمين — مسار إمداد</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="hints">
+    <button class="hint-pill" onclick="setQuery('Masters in Data Science Australia July intake')">ماجستير علوم البيانات · أستراليا</button>
+    <button class="hint-pill" onclick="setQuery('Bachelor of Business UK IELTS 6.0')">إدارة أعمال · المملكة المتحدة · IELTS 6.0</button>
+    <button class="hint-pill" onclick="setQuery('Computer Science pathway program Australia')">برنامج تأهيلي علوم حاسوب · أستراليا</button>
+    <button class="hint-pill" onclick="setQuery('MBA United States September intake')">ماجستير إدارة أعمال MBA · أمريكا</button>
+    <button class="hint-pill" onclick="setQuery('Engineering Masters Canada')">هندسة ماجستير · كندا</button>
+  </div>
+
+  <div class="loading-state" id="loadingState">
+    <div class="loading-dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <p class="loading-text" id="loadingText">جاري البحث في أكثر من 300 مؤسسة تعليمية... · Searching 300+ institutions...</p>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">🎓</div>
+    <p class="empty-title">No programs found · لم يتم العثور على برامج</p>
+    <p class="empty-sub">Try adjusting your search · حاول تعديل معايير البحث أو تقليل الفلاتر</p>
+  </div>
+
+  <div id="results-area">
+    <div class="results-header">
+      <p class="results-count" id="resultsCount"></p>
+    </div>
+    <div id="resultsList"></div>
+    <div id="paginationArea" style="display:none; text-align:center; padding: 24px 0 8px;">
+      <button class="load-more-btn" id="loadMoreBtn" onclick="loadNextPage()">
+        <span id="loadMoreText">عرض المزيد · Load more programs</span>
+        <span id="loadMoreSpinner" class="spinner" style="display:none;"></span>
+      </button>
+      <p id="pageIndicator" style="font-size:12px; color:var(--text-muted); margin-top:10px;"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Abda Study Abroad Pty Ltd · أبدا للدراسة في الخارج · <a href="mailto:contact@abdastudyabroad.com">contact@abdastudyabroad.com</a></p>
+  </footer>
+</div>
+
+<script>
+const PARTNER_NETWORK = {
+  direct: ["Hanyang University", "Cardiff Metropolitan University", "University of Portsmouth", "University of Plymouth", "University of Waikato", "Trine University", "Alvernia University", "San Diego State University", "Washington State University", "Eastern Michigan University", "Victoria University", "Westcliff University", "Lincoln University", "University of Nicosia"],
+  kaplan: ["Murdoch University", "The University of Adelaide", "The University of Newcastle", "Massey University", "Arizona State University", "University of Connecticut", "University of Oregon", "University of Alberta", "University of Victoria", "Bournemouth University", "City University of London", "Nottingham Trent University", "Queen Mary University of London", "University of Birmingham", "University of Bristol", "University of Essex", "University of Glasgow", "University of Liverpool", "University of Nottingham", "University of Westminster", "University of York", "UWE Bristol"],
+  gsp: ["University of Technology Sydney", "Australian Catholic University", "University of Western Australia", "Charles Darwin University", "Flinders University", "Griffith University", "University of Auckland", "Auckland University of Technology", "Trine University", "University of Ottawa", "Trent University", "University of Limerick", "Dublin City University", "Trinity College Dublin", "University of Nicosia", "University of Bristol", "University of Aberdeen", "London Metropolitan University", "University of Reading", "University of Brighton"],
+  shorelight: ["American University", "Auburn University", "Baylor University", "Florida International University", "University of Utah", "University of South Carolina", "University of Kansas", "University of Central Florida", "Louisiana State University", "University of Illinois Urbana-Champaign", "University of Arizona", "University of Massachusetts Amherst", "University of Connecticut", "Michigan State University", "New York University", "Northeastern University", "University of California Berkeley", "University of California San Diego", "University of Southern California"],
+  into: ["The University of Western Australia", "City University of London", "Newcastle University", "University of Exeter", "Lancaster University", "The University of Manchester", "Queens University Belfast", "Colorado State University", "Oregon State University", "University of Arizona", "University of Massachusetts Amherst", "George Mason University"],
+  studygroup: ["Cardiff University", "Durham University", "Kingston University London", "Liverpool John Moores University", "Royal Holloway University of London", "Teesside University", "University of Aberdeen", "University of Huddersfield", "The University of Sheffield", "University of Surrey", "DePaul University", "Florida Atlantic University"],
+  gus: ["The University of Law", "Arden University", "Berlin School of Business & Innovation", "Gisma University of Applied Sciences", "University of Europe for Applied Sciences", "Victoria University", "University of Bradford", "University of East London", "Brunel University London", "Kingston University London", "University of Gloucestershire", "University of Southern Queensland"],
+  oxford: ["Edinburgh Napier University", "University of Kent", "Bangor University", "University of Bradford", "University of Greenwich", "University of Dundee", "De Montfort University", "UWE Bristol", "Staffordshire University", "Bournemouth University", "Oxford Brookes University", "University of Strathclyde", "Swansea University", "University of Hertfordshire", "Anglia Ruskin University", "Coventry University", "University of Reading"],
+  english: ["ILSC Language Schools (Australia, Canada)", "EC English (worldwide)", "EF English (worldwide)", "OHLA Schools (Florida, USA)", "ILC Colchester (UK)", "INX Academy (USA)", "St Giles International (UK)", "Oxford International (UK)", "Greenwich College (Australia)", "Langports (Australia)", "Lexis English (Australia)", "AICOL (Australia)", "The Language Academy (Australia)", "Navitas English (Australia)", "Sheffield College (Australia)", "UCEDA School (USA)", "The Language Gallery (UK, global)", "Universal English (Australia)", "LAB (Canada)", "Study SSLC Sprott Shaw (Canada)", "OHLA (USA)", "EC English (global)", "EF English First (global)", "Good Hope Studies (South Africa)", "Turner English (Australia)", "SPC Brisbane (Australia)", "Milner College (Perth)", "Alliance College", "Keystone College", "Queensland International Institute", "Brighton College", "Southern Academy SABT", "International House Brisbane", "South Australian College of English", "Education Centre of Australia", "EQUALS International", "Perth International College of English", "National College of Vocational Education", "California Language Academy (USA)", "Sheffield Academy (Malaysia)", "East Midlands School of Business and Management (UK)"]
+};
+
+const SCHOLARSHIP_UNIS = {
+  rowad: ["Harvard University","Stanford University","Massachusetts Institute of Technology","University of Cambridge","University of California Berkeley","University of Oxford","Princeton University","Columbia University","California Institute of Technology","University of Chicago","Yale University","Cornell University","UCL","University of Pennsylvania","University of California Los Angeles","University of Washington","Tsinghua University","Johns Hopkins University","ETH Zurich","Peking University","University of Toronto","Imperial College London","National University of Singapore","University of Michigan Ann Arbor","Carnegie Mellon University","The University of Tokyo","Universite Paris-Saclay","University of California San Diego","Zhejiang University","Washington University in St Louis"],
+  bahth: ["Harvard University","Stanford University","University of Oxford","Massachusetts Institute of Technology","University of California Berkeley","University of Cambridge","Yale University","Princeton University","University of Chicago","Columbia University","UCL","University of Pennsylvania","London School of Economics","University of Michigan Ann Arbor","University of California Los Angeles","University of Toronto","University of British Columbia","ETH Zurich","University of Edinburgh","Australian National University","University of Amsterdam","Northwestern University","Cornell University","Duke University","University of Texas at Austin","National University of Singapore","University of Wisconsin Madison","Kings College London","Tsinghua University","University of Manchester","University of Melbourne","University of Sydney","Monash University","UNSW Sydney","University of Queensland","Murdoch University","University of Adelaide","Wageningen University","University of Göttingen","Texas AM University","Purdue University","Michigan State University","Iowa State University","Pennsylvania State University","Georgia Institute of Technology","University of Illinois Urbana Champaign","Seoul National University","University of Alberta","James Cook University","Griffith University","RMIT University","Western Sydney University","La Trobe University","Charles Darwin University","Curtin University","Deakin University","University of Tasmania","Flinders University"],
+  imdad: ["New York University","Erasmus University Rotterdam","Bocconi University","London Business School","London School of Economics","Northwestern University","Shanghai Jiao Tong University","University of Hong Kong","The Hong Kong Polytechnic University","Nanyang Technological University","University of Manchester","Fudan University","Monash University","University of Melbourne","University of Sydney","University of Queensland","UNSW Sydney","University of British Columbia","University of Toronto","Griffith University","Curtin University","University of Western Australia","Deakin University","RMIT University","University of Technology Sydney","University of Strathclyde","University of Surrey","Bournemouth University","University of Greenwich","University of Nottingham","University of Birmingham","University of Bristol","Durham University","Kings College London","University of Edinburgh","The University of Edinburgh","McGill University","University of Ottawa","Macquarie University","University of Adelaide","University of Newcastle","University of Wollongong","Charles Sturt University","Victoria University","Swinburne University","University of Southern Queensland","CQ University","Federation University","University of New England"]
+};
+
+const ABDA_CONTRACT_UNIS = new Set([
+  "Murdoch University","The University of Adelaide","The University of Newcastle","Massey University","University of Technology Sydney","Australian Catholic University","University of Western Australia","Charles Darwin University","Flinders University","Griffith University","Victoria University","University of Auckland","Auckland University of Technology","Trine University","University of Ottawa","Trent University","University of Limerick","Dublin City University","Trinity College Dublin","University of Nicosia","University of Bristol","University of Aberdeen","London Metropolitan University","University of Reading","University of Brighton","Cardiff Metropolitan University","University of Portsmouth","University of Plymouth","University of Waikato","Alvernia University","San Diego State University","Washington State University","Eastern Michigan University","Westcliff University","Arizona State University","University of Connecticut","University of Oregon","University of Alberta","University of Victoria","Bournemouth University","City University of London","Nottingham Trent University","Queen Mary University of London","University of Birmingham","University of Essex","University of Glasgow","University of Liverpool","University of Nottingham","University of Westminster","University of York","UWE Bristol","American University","Auburn University","Baylor University","Florida International University","University of Utah","University of South Carolina","University of Kansas","University of Central Florida","Louisiana State University","University of Illinois Urbana-Champaign","University of Arizona","University of Massachusetts Amherst","Michigan State University","New York University","Northeastern University","University of California Berkeley","University of California San Diego","University of Southern California","Newcastle University","University of Exeter","Lancaster University","The University of Manchester","Oregon State University","George Mason University","Cardiff University","Durham University","Kingston University London","Liverpool John Moores University","Royal Holloway University of London","Teesside University","University of Huddersfield","The University of Sheffield","University of Surrey","DePaul University","Florida Atlantic University","The University of Law","Arden University","Berlin School of Business and Innovation","Gisma University of Applied Sciences","University of Europe for Applied Sciences","University of Bradford","University of East London","Brunel University London","University of Gloucestershire","University of Southern Queensland","Edinburgh Napier University","University of Kent","Bangor University","University of Greenwich","University of Dundee","De Montfort University","Staffordshire University","Oxford Brookes University","University of Strathclyde","Swansea University","University of Hertfordshire","Anglia Ruskin University","Coventry University","Hanyang University"
+]);
+
+function checkScholarshipStatus(universityName, scholarshipFilter) {
+  if (!scholarshipFilter || scholarshipFilter === 'all') return null;
+  let list = [];
+  if (scholarshipFilter === 'khhadim') list = [...SCHOLARSHIP_UNIS.rowad, ...SCHOLARSHIP_UNIS.bahth, ...SCHOLARSHIP_UNIS.imdad];
+  else if (scholarshipFilter === 'khhadim_rowad') list = SCHOLARSHIP_UNIS.rowad;
+  else if (scholarshipFilter === 'khhadim_bahth') list = SCHOLARSHIP_UNIS.bahth;
+  else if (scholarshipFilter === 'khhadim_imdad') list = SCHOLARSHIP_UNIS.imdad;
+  const isOnScholarshipList = list.some(u => universityName.toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes(universityName.toLowerCase().split(' ').slice(0,2).join(' ')));
+  if (!isOnScholarshipList) return null;
+  const hasContract = Array.from(ABDA_CONTRACT_UNIS).some(u => universityName.toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes(universityName.toLowerCase().split(' ').slice(0,2).join(' ')));
+  return hasContract ? 'contracted' : 'approval_required';
+}
+
+const LOADING_MESSAGES = [
+  "جاري البحث في أكثر من 300 مؤسسة تعليمية... · Searching 300+ institutions...",
+  "التحقق من توفر البرامج... · Checking program availability...",
+  "مطابقة معاييرك مع الجامعات الشريكة... · Matching your criteria...",
+  "تصفية النتائج... · Filtering results..."
+];
+
+// Sort results: contracted partners first, then education group partners, then others
+function sortByPartnership(results) {
+  const ALL_PARTNER_UNIS = new Set(Object.values(PARTNER_NETWORK).flat().map(u => u.toLowerCase()));
+
+  return [...results].sort((a, b) => {
+    const aContracted = Array.from(ABDA_CONTRACT_UNIS).some(u =>
+      (a.university || '').toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes((a.university || '').toLowerCase().split(' ').slice(0,2).join(' '))
+    );
+    const bContracted = Array.from(ABDA_CONTRACT_UNIS).some(u =>
+      (b.university || '').toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes((b.university || '').toLowerCase().split(' ').slice(0,2).join(' '))
+    );
+    const aPartner = ALL_PARTNER_UNIS.has((a.university || '').toLowerCase());
+    const bPartner = ALL_PARTNER_UNIS.has((b.university || '').toLowerCase());
+
+    const score = r => {
+      if (Array.from(ABDA_CONTRACT_UNIS).some(u =>
+        (r.university || '').toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes((r.university || '').toLowerCase().split(' ').slice(0,2).join(' '))
+      )) return 0; // direct/group contract
+      if (ALL_PARTNER_UNIS.has((r.university || '').toLowerCase())) return 1; // in partner network
+      return 2; // not in our network
+    };
+
+    return score(a) - score(b);
+  });
+}
+let currentPage = 1;
+let currentQuery = '';
+let currentFilters = {};
+let allShownUniversities = [];
+
+let searchTimeout;
+
+function setQuery(q) {
+  document.getElementById('searchInput').value = q;
+  runSearch();
+}
+
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') runSearch();
+});
+
+async function runSearch() {
+  const rawQuery = document.getElementById('searchInput').value.trim();
+  const scholarship = document.getElementById('filterScholarship').value;
+
+  // Allow search with scholarship filter even if no query typed
+  if (!rawQuery && !scholarship) return;
+  const query = rawQuery || 'any program';
+
+  const level = document.getElementById('filterLevel').value;
+  const country = document.getElementById('filterCountry').value;
+  const intake = document.getElementById('filterIntake').value;
+  const ielts = document.getElementById('filterIelts').value;
+
+  // Save state for pagination
+  currentPage = 1;
+  currentQuery = query;
+  currentFilters = { level, country, intake, ielts, scholarship };
+  allShownUniversities = [];
+
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+  btn.textContent = 'بحث...';
+
+  document.getElementById('loadingState').style.display = 'block';
+  document.getElementById('results-area').style.display = 'none';
+  document.getElementById('emptyState').style.display = 'none';
+
+  let msgIdx = 0;
+  const msgInterval = setInterval(() => {
+    msgIdx = (msgIdx + 1) % LOADING_MESSAGES.length;
+    document.getElementById('loadingText').textContent = LOADING_MESSAGES[msgIdx];
+  }, 2500);
+
+  // Build FULL partner list for the prompt
+  const allPartnerUnis = Object.entries(PARTNER_NETWORK)
+    .flatMap(([key, unis]) => unis.map(u => `${u} (${key})`));
+  const partnerContext = `COMPLETE LIST OF ABDA PARTNER UNIVERSITIES (you may ONLY return universities from this list unless it is a short course or English language course):\n${allPartnerUnis.join('\n')}`;
+
+  // Build scholarship context if filter is selected
+  let scholarshipContext = '';
+  if (scholarship) {
+    let schList = [];
+    if (scholarship === 'khhadim') schList = [...new Set([...SCHOLARSHIP_UNIS.rowad, ...SCHOLARSHIP_UNIS.bahth, ...SCHOLARSHIP_UNIS.imdad])];
+    else if (scholarship === 'khhadim_rowad') schList = SCHOLARSHIP_UNIS.rowad;
+    else if (scholarship === 'khhadim_bahth') schList = SCHOLARSHIP_UNIS.bahth;
+    else if (scholarship === 'khhadim_imdad') schList = SCHOLARSHIP_UNIS.imdad;
+    scholarshipContext = `
+SCHOLARSHIP FILTER ACTIVE: The student is on the Saudi خادم الحرمين الشريفين scholarship program, track: ${scholarship.replace('khhadim_','').replace('khhadim','all tracks')}.
+You MUST only return results from universities on the following approved scholarship list:
+${schList.join(', ')}
+Do NOT return any university not on this list.`;
+  }
+
+  const filterHints = [
+    level && `Level: ${level}`,
+    country && `Country: ${country}`,
+    intake && `Intake: ${intake}`,
+    ielts && `Maximum English level equivalent to IELTS: ${ielts}`
+  ].filter(Boolean).join(', ');
+
+  const pageCount = currentPage === 1 ? 30 : 40;
+  const excludeNote = allShownUniversities.length > 0
+    ? `\nDo NOT repeat these universities already shown: ${allShownUniversities.join(', ')}.`
+    : '';
+
+  const prompt = `You are a program search engine for Abda Study Abroad, an education agency based in Australia that helps Saudi scholarship students find university programs.
+
+The user is searching for: "${query}"
+${filterHints ? `Filters applied: ${filterHints}` : ''}
+${scholarshipContext}
+${excludeNote}
+
+Our partner network includes:
+${partnerContext}
+
+Return exactly ${pageCount} matching university programs. Spread results across as many different universities as possible — do not show more than 2 programs from the same university. For each result, provide realistic program details based on your knowledge of these universities.
+
+STRICT RULE: Prioritise universities from the partner list above, but you MAY also include other well-known universities relevant to the search if they genuinely offer the program. Non-partner universities are welcome — the internal team will handle routing.
+
+EXCEPTION 1: English language courses — include any well-known ELICOS/English school globally as we partner with almost all of them.
+EXCEPTION 2: Short courses (barista, cooking, photography, vocational etc.) — include any short course provider globally as we have contracts with short course providers worldwide.
+
+CRITICAL: Your entire response must be ONLY a raw JSON array. No text before it, no text after it, no markdown fences, no backticks. Start your response with [ and end with ]. Each string value must use only simple ASCII characters — no apostrophes in values, use simple quotes or rephrase. Each object must have exactly these keys with string values:
+- "program": program name (specific, e.g. "Master of Data Science")
+- "university": exact university name from our partner list
+- "partner": one of: direct, kaplan, gsp, shorelight, into, studygroup, gus, oxford
+- "level": one of: Bachelor, Masters, PhD, Diploma, Pathway, English
+- "country": country name
+- "city": city name
+- "intakes": comma-separated string e.g. "February, July"
+- "ielts": e.g. "6.5"
+- "duration": e.g. "2 years"
+- "tuition": e.g. "AUD 38000 per year"
+- "url": university international admissions URL (no apostrophes or special chars in URL)
+
+Only include universities that genuinely offer programs matching the search. Be accurate.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: currentPage === 1 ? 6000 : 8000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    clearInterval(msgInterval);
+
+    let jsonText = '';
+    for (const block of data.content) {
+      if (block.type === 'text') jsonText += block.text;
+    }
+
+    const clean = jsonText.replace(/```json|```|`/g, '').trim();
+    const startIdx = clean.indexOf('[');
+    const endIdx = clean.lastIndexOf(']');
+    if (startIdx === -1 || endIdx === -1) throw new Error('No JSON array found');
+    let jsonStr = clean.slice(startIdx, endIdx + 1);
+    jsonStr = jsonStr.replace(/[\u2018\u2019\u201C\u201D]/g, '"').replace(/\n/g, ' ');
+    const results = sortByPartnership(JSON.parse(jsonStr));
+
+    displayResults(results, scholarship, currentPage);
+  } catch (err) {
+    clearInterval(msgInterval);
+    console.error(err);
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('emptyState').style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'بحث · Search';
+    document.getElementById('loadingState').style.display = 'none';
+  }
+}
+
+function getTrackLabel(scholarshipFilter) {
+  if (scholarshipFilter === 'khhadim_rowad') return 'مسار الرواد';
+  if (scholarshipFilter === 'khhadim_bahth') return 'مسار البحث والتطوير';
+  if (scholarshipFilter === 'khhadim_imdad') return 'مسار إمداد';
+  return 'خادم الحرمين';
+}
+
+function getIeltsBadgeClass(ielts) {
+  const score = parseFloat(ielts);
+  if (isNaN(score)) return 'badge-ielts-none';
+  if (score <= 5.5) return 'badge-ielts-low';
+  if (score <= 6.5) return 'badge-ielts-mid';
+  return 'badge-ielts-high';
+}
+
+function displayResults(results, scholarshipFilter, page) {
+  const list = document.getElementById('resultsList');
+  const area = document.getElementById('results-area');
+  const countEl = document.getElementById('resultsCount');
+  const paginationArea = document.getElementById('paginationArea');
+  const pageIndicator = document.getElementById('pageIndicator');
+
+  if (!results || results.length === 0) {
+    if (page === 1) document.getElementById('emptyState').style.display = 'block';
+    paginationArea.style.display = 'none';
+    return;
+  }
+
+  // Track shown universities for exclusion on next page
+  results.forEach(r => {
+    if (r.university && !allShownUniversities.includes(r.university)) {
+      allShownUniversities.push(r.university);
+    }
+  });
+
+  if (page === 1) list.innerHTML = '';
+
+  const startIndex = list.children.length;
+  const totalShown = startIndex + results.length;
+  countEl.innerHTML = `<strong>${totalShown} برنامج · programs</strong> found across our network`;
+
+  let lastTier = null;
+
+  results.forEach((r, i) => {
+    // Calculate this result's tier
+    const isContracted = Array.from(ABDA_CONTRACT_UNIS).some(u =>
+      (r.university || '').toLowerCase().includes(u.toLowerCase()) || u.toLowerCase().includes((r.university || '').toLowerCase().split(' ').slice(0,2).join(' '))
+    );
+    const ALL_PARTNER_UNIS = new Set(Object.values(PARTNER_NETWORK).flat().map(u => u.toLowerCase()));
+    const isPartner = ALL_PARTNER_UNIS.has((r.university || '').toLowerCase());
+    const tier = isContracted ? 'contracted' : (isPartner ? 'partner' : 'other');
+
+    // Insert divider when tier changes
+    if (tier !== lastTier) {
+      const divider = document.createElement('div');
+      divider.style.cssText = 'display:flex;align-items:center;gap:10px;margin:20px 0 12px;';
+      const label = tier === 'contracted'
+        ? '<span style="font-size:11px;font-weight:600;color:#1A5F9E;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;">✓ شركاء أبدا المباشرون · Abda Direct Partners</span>'
+        : tier === 'partner'
+        ? '<span style="font-size:11px;font-weight:600;color:#6B7F99;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;">شركاء غير مباشرون · Via Education Groups</span>'
+        : '<span style="font-size:11px;font-weight:600;color:#9AACBF;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;">جامعات أخرى · Other Universities</span>';
+      divider.innerHTML = `${label}<div style="flex:1;height:1px;background:rgba(11,31,58,0.08);"></div>`;
+      // Only show divider if not the very first item at position 0
+      if (startIndex + i > 0 || lastTier !== null) list.appendChild(divider);
+      else if (lastTier === null) list.appendChild(divider);
+      lastTier = tier;
+    }
+    const ieltsScore = r.ielts || 'N/A';
+    const badgeClass = getIeltsBadgeClass(ieltsScore);
+    const intakes = Array.isArray(r.intakes) ? r.intakes.join(', ') : (r.intakes || 'Contact for details');
+    const scholarshipStatus = checkScholarshipStatus(r.university, scholarshipFilter);
+    const trackLabel = scholarshipFilter ? getTrackLabel(scholarshipFilter) : '';
+    const scholarshipBadge = scholarshipStatus === 'contracted'
+      ? `<span class="badge-scholarship-ok">✓ ضمن البعثة${trackLabel ? ' · ' + trackLabel : ''} · Scholarship Approved</span>`
+      : scholarshipStatus === 'approval_required'
+      ? `<span class="badge-scholarship-req">⚠ ضمن البعثة — يتطلب موافقة${trackLabel ? ' · ' + trackLabel : ''} · Scholarship Approved – Approval Required</span>`
+      : '';
+
+    const isContractedUni = Array.from(ABDA_CONTRACT_UNIS).some(u =>
+      (r.university || '').toLowerCase().includes(u.toLowerCase()) ||
+      u.toLowerCase().includes((r.university || '').toLowerCase().split(' ').slice(0,2).join(' '))
+    );
+    const quickTag = isContractedUni ? `<span class="quick-tag">⚡ Quick Admission</span>` : '';
+    const viaTag = r.partner && r.partner !== 'direct'
+      ? `<span class="via-tag">via ${({'kaplan':'Kaplan','gsp':'Global Study Partners','shorelight':'Shorelight','into':'INTO Global','studygroup':'StudyGroup','gus':'GUS','oxford':'Oxford International','english':'English Partner'}[r.partner] || r.partner)}</span>`
+      : '';
+
+    const globalIdx = startIndex + i;
+    const card = document.createElement('div');
+    card.className = 'result-card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-title-block">
+          <p class="program-name">${r.program}</p>
+          <p class="university-name">${r.university}</p>
+          <div style="margin-top:4px;">${quickTag}${viaTag}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
+          <span class="partner-badge ${badgeClass}">IELTS ${ieltsScore}</span>
+          ${scholarshipBadge}
+        </div>
+      </div>
+      <div class="card-meta">
+        <span class="meta-tag"><span>🎓</span> ${r.level}</span>
+        <span class="meta-tag"><span>📍</span> ${r.city}, ${r.country}</span>
+        <span class="meta-tag" title="مواعيد القبول"><span>📅</span> ${intakes}</span>
+        <span class="meta-tag" title="مدة الدراسة"><span>⏱</span> ${r.duration}</span>
+        <span class="meta-tag" title="الرسوم الدراسية"><span>💰</span> ${r.tuition}</span>
+      </div>
+      <div class="card-actions">
+        <button class="verify-btn" id="vbtn-${globalIdx}" onclick="verifyProgram(${globalIdx}, '${encodeURIComponent(JSON.stringify(r))}')">
+          <span>✦</span> التحقق من توفر البرنامج · Verify availability
+        </button>
+        <a class="apply-btn" id="abtn-${globalIdx}" href="${r.url}" target="_blank">
+          قدّم الآن · Apply now →
+        </a>
+        <span class="verify-status" id="vstatus-${globalIdx}"></span>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  area.style.display = 'block';
+
+  // Show load more if we got a full batch
+  if (results.length >= 25) {
+    paginationArea.style.display = 'block';
+    pageIndicator.textContent = `الصفحة ${page} · Page ${page} — ${totalShown} برنامج معروض`;
+    const loadBtn = document.getElementById('loadMoreBtn');
+    loadBtn.disabled = false;
+    document.getElementById('loadMoreText').style.display = 'inline';
+    document.getElementById('loadMoreSpinner').style.display = 'none';
+  } else {
+    paginationArea.style.display = 'none';
+  }
+}
+
+async function loadNextPage() {
+  currentPage++;
+  const loadBtn = document.getElementById('loadMoreBtn');
+  loadBtn.disabled = true;
+  document.getElementById('loadMoreText').style.display = 'none';
+  document.getElementById('loadMoreSpinner').style.display = 'inline-block';
+
+  const { level, country, intake, ielts, scholarship } = currentFilters;
+  const query = currentQuery;
+
+  let scholarshipContext = '';
+  if (scholarship) {
+    let schList = [];
+    if (scholarship === 'khhadim') schList = [...new Set([...SCHOLARSHIP_UNIS.rowad, ...SCHOLARSHIP_UNIS.bahth, ...SCHOLARSHIP_UNIS.imdad])];
+    else if (scholarship === 'khhadim_rowad') schList = SCHOLARSHIP_UNIS.rowad;
+    else if (scholarship === 'khhadim_bahth') schList = SCHOLARSHIP_UNIS.bahth;
+    else if (scholarship === 'khhadim_imdad') schList = SCHOLARSHIP_UNIS.imdad;
+    scholarshipContext = `\nSCHOLARSHIP FILTER ACTIVE: Only return universities from this list: ${schList.join(', ')}. Do NOT return any university not on this list.`;
+  }
+
+  const partnerContext = Object.entries(PARTNER_NETWORK)
+    .map(([key, unis]) => `${unis.slice(0, 8).join(', ')}`)
+    .join('\n');
+
+  const filterHints = [
+    level && `Level: ${level}`,
+    country && `Country: ${country}`,
+    intake && `Intake: ${intake}`,
+    ielts && `Maximum English level equivalent to IELTS: ${ielts}`
+  ].filter(Boolean).join(', ');
+
+  const excludeNote = allShownUniversities.length > 0
+    ? `\nDo NOT repeat these universities already shown: ${allShownUniversities.join(', ')}.`
+    : '';
+
+  const prompt = `You are a program search engine for Abda Study Abroad.
+
+The user is searching for: "${query}"
+${filterHints ? `Filters applied: ${filterHints}` : ''}
+${scholarshipContext}
+${excludeNote}
+
+Our partner network includes:
+${partnerContext}
+
+Return exactly 40 NEW matching university programs not already shown. Spread across as many different universities as possible — max 2 per university. CRITICAL: Your entire response must be ONLY a raw JSON array starting with [ and ending with ]. Each object must have: "program", "university", "partner" (direct/kaplan/gsp/shorelight/into/studygroup/gus/oxford), "level", "country", "city", "intakes", "ielts", "duration", "tuition", "url". No apostrophes in values.`;
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 8000,
+        tools: [{ type: 'web_search_20250305', name: 'web_search' }],
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await response.json();
+    let jsonText = '';
+    for (const block of data.content) { if (block.type === 'text') jsonText += block.text; }
+    const clean = jsonText.replace(/```json|```|`/g, '').trim();
+    const startIdx = clean.indexOf('[');
+    const endIdx = clean.lastIndexOf(']');
+    if (startIdx === -1 || endIdx === -1) throw new Error('No JSON');
+    let jsonStr = clean.slice(startIdx, endIdx + 1);
+    jsonStr = jsonStr.replace(/[\u2018\u2019\u201C\u201D]/g, '"').replace(/\n/g, ' ');
+    const results = sortByPartnership(JSON.parse(jsonStr));
+    displayResults(results, scholarship, currentPage);
+    document.getElementById('paginationArea').scrollIntoView({ behavior: 'smooth', block: 'end' });
+  } catch (err) {
+    console.error(err);
+    loadBtn.disabled = false;
+    document.getElementById('loadMoreText').style.display = 'inline';
+    document.getElementById('loadMoreSpinner').style.display = 'none';
+    document.getElementById('loadMoreText').textContent = 'حاول مرة أخرى · Retry';
+  }
+}
+
+async function verifyProgram(idx, encodedData) {
+  const r = JSON.parse(decodeURIComponent(encodedData));
+  const btn = document.getElementById(`vbtn-${idx}`);
+  const status = document.getElementById(`vstatus-${idx}`);
+  const applyBtn = document.getElementById(`abtn-${idx}`);
+
+  btn.disabled = true;
+  btn.classList.add('verifying');
+  btn.innerHTML = `<span class="spinner"></span> جاري التحقق... · Verifying...`;
+  status.textContent = '';
+
+  const prompt = `You are verifying whether a specific university program currently exists and is open for international student applications.
+
+University: ${r.university}
+Program: ${r.program}
+Level: ${r.level}
+Country: ${r.country}
+
+Please search the official website to verify:
+1. Does this program currently exist?
+2. Is it open to international students?
+3. What are the current intake dates?
+4. What is the current IELTS requirement?
+
+Respond ONLY with a JSON object (no markdown, no preamble):
+{
+  "verified": true or false,
+  "exists": true or false,
+  "note": "brief note on what you found (max 80 chars)",
+  "ielts": "current IELTS requirement or null",
+  "intakes": "current intake info or null",
+  "url": "direct link to program page if found, or null"
+}`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    const data = await response.json();
+    let jsonText = '';
+    for (const block of data.content) {
+      if (block.type === 'text') jsonText += block.text;
+    }
+
+    const clean = jsonText.replace(/```json|```|`/g, '').trim();
+    const startIdx = clean.indexOf('{');
+    const endIdx = clean.lastIndexOf('}');
+    if (startIdx === -1) throw new Error('No JSON found');
+    let jsonStr = clean.slice(startIdx, endIdx + 1);
+    jsonStr = jsonStr.replace(/[\u2018\u2019\u201C\u201D]/g, '"').replace(/\n/g, ' ');
+    const result = JSON.parse(jsonStr);
+
+    if (result.verified && result.exists) {
+      btn.classList.remove('verifying');
+      btn.classList.add('verified');
+      btn.innerHTML = `<span>✓</span> تم التحقق · Verified`;
+      status.style.color = 'var(--text-muted)';
+      status.textContent = result.note || 'البرنامج متاح · Program confirmed available';
+      if (result.url) {
+        applyBtn.href = result.url;
+      }
+      applyBtn.classList.add('show');
+    } else {
+      btn.classList.remove('verifying');
+      btn.classList.add('failed');
+      btn.innerHTML = `<span>✕</span> تعذّر التحقق · Could not verify`;
+      status.style.color = 'var(--danger)';
+      status.textContent = result.note || 'تعذّر تأكيد البرنامج — تحقق من موقع الجامعة · Could not confirm — check university website';
+      btn.disabled = false;
+    }
+  } catch (err) {
+    btn.classList.remove('verifying');
+    btn.innerHTML = `<span>✦</span> إعادة التحقق · Retry verify`;
+    btn.disabled = false;
+    status.textContent = 'فشل التحقق — حاول مرة أخرى · Verification failed — please try again';
+  }
+}
+</script>
+</body>
+</html>
